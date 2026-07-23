@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/* ==================== THEME VARIABLES ==================== */
+
+:root,
+[data-theme="light"] {
+  --bg-base: #E9EDE0;
+  --bg-alt: #D6DEC8;
+  --bg-card: rgba(214, 222, 200, 0.5);
+  --bg-card-hover: rgba(214, 222, 200, 0.7);
+  --bg-input: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(189, 141, 139, 0.12);
+  --border-color-hover: rgba(189, 141, 139, 0.3);
+  --text-primary: #101729;
+  --text-secondary: #806169;
+  --text-tertiary: rgba(128, 97, 105, 0.65);
+  --accent: #BD8D8B;
+  --accent-hover: #101729;
+  --shadow-color: rgba(16, 23, 41, 0.06);
+  --glass-bg: rgba(233, 237, 224, 0.55);
+  --glass-bg-hover: rgba(233, 237, 224, 0.7);
+  --glass-border: rgba(214, 222, 200, 0.6);
+  --glass-border-hover: rgba(189, 141, 139, 0.25);
+  --glass-shadow: 0 4px 30px rgba(16, 23, 41, 0.06);
+  --glass-shadow-hover: 0 8px 40px rgba(16, 23, 41, 0.1), 0 0 60px rgba(189, 141, 139, 0.04);
+  --nav-bg-scrolled: rgba(233, 237, 224, 0.75);
+  --nav-border: rgba(16, 23, 41, 0.06);
+  --divider-line: rgba(189, 141, 139, 0.2), rgba(228, 197, 195, 0.25), rgba(189, 141, 139, 0.15);
+  --blob-1: rgba(189, 141, 139, 0.22);
+  --blob-2: rgba(228, 197, 195, 0.30);
+  --blob-3: rgba(128, 97, 105, 0.15);
+  --blob-4: rgba(189, 141, 139, 0.18);
+  --blob-5: rgba(228, 197, 195, 0.22);
+  --vignette: radial-gradient(ellipse at center, transparent 40%, rgba(233, 237, 224, 0.6) 100%);
+  --grid-dot: rgba(16, 23, 41, 0.06);
+  --selection-bg: rgba(189, 141, 139, 0.2);
+  --selection-text: #101729;
+  --pill-bg: rgba(189, 141, 139, 0.08);
+  --pill-border: rgba(189, 141, 139, 0.15);
+  --tag-bg: rgba(189, 141, 139, 0.08);
+  --tag-border: rgba(189, 141, 139, 0.12);
+  --scrollbar-track: #E9EDE0;
+  --scrollbar-thumb: rgba(189, 141, 139, 0.25);
+  --scrollbar-hover: rgba(189, 141, 139, 0.45);
+}
+
+[data-theme="dark"] {
+  --bg-base: #101729;
+  --bg-alt: #1A2338;
+  --bg-card: rgba(26, 35, 56, 0.6);
+  --bg-card-hover: rgba(26, 35, 56, 0.8);
+  --bg-input: rgba(245, 225, 224, 0.06);
+  --border-color: rgba(245, 225, 224, 0.08);
+  --border-color-hover: rgba(189, 141, 139, 0.25);
+  --text-primary: #F5E1E0;
+  --text-secondary: rgba(228, 197, 195, 0.7);
+  --text-tertiary: rgba(228, 197, 195, 0.45);
+  --accent: #BD8D8B;
+  --accent-hover: #F5E1E0;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --glass-bg: rgba(26, 35, 56, 0.4);
+  --glass-bg-hover: rgba(26, 35, 56, 0.6);
+  --glass-border: rgba(245, 225, 224, 0.08);
+  --glass-border-hover: rgba(189, 141, 139, 0.2);
+  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  --glass-shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.3), 0 0 80px rgba(189, 141, 139, 0.06);
+  --nav-bg-scrolled: rgba(16, 23, 41, 0.7);
+  --nav-border: rgba(245, 225, 224, 0.06);
+  --divider-line: rgba(189, 141, 139, 0.2), rgba(228, 197, 195, 0.15), rgba(189, 141, 139, 0.15);
+  --blob-1: rgba(189, 141, 139, 0.30);
+  --blob-2: rgba(228, 197, 195, 0.25);
+  --blob-3: rgba(128, 97, 105, 0.22);
+  --blob-4: rgba(189, 141, 139, 0.18);
+  --blob-5: rgba(228, 197, 195, 0.20);
+  --vignette: radial-gradient(ellipse at center, transparent 40%, rgba(16, 23, 41, 0.7) 100%);
+  --grid-dot: rgba(245, 225, 224, 0.04);
+  --selection-bg: rgba(189, 141, 139, 0.3);
+  --selection-text: #F5E1E0;
+  --pill-bg: rgba(189, 141, 139, 0.15);
+  --pill-border: rgba(189, 141, 139, 0.2);
+  --tag-bg: rgba(189, 141, 139, 0.12);
+  --tag-border: rgba(189, 141, 139, 0.12);
+  --scrollbar-track: #101729;
+  --scrollbar-thumb: rgba(189, 141, 139, 0.3);
+  --scrollbar-hover: rgba(189, 141, 139, 0.5);
+}
+
+/* ==================== TAILWIND THEME ==================== */
+
+@theme {
+  --color-primary: #BD8D8B;
+  --color-primary-light: #BD8D8B;
+  --color-primary-dark: #806169;
+  --color-accent: #BD8D8B;
+  --color-accent-light: #E4C5C3;
+  --color-navy: #101729;
+  --color-mauve: #BD8D8B;
+  --color-prune: #806169;
+  --color-pink: #E4C5C3;
+  --color-blush: #F5E1E0;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+/* ==================== BASE ==================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  transition-property: background-color, border-color;
+  transition-duration: 0s;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ==================== BLOB KEYFRAMES ==================== */
+
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(80px, -50px) scale(1.08); }
+  40% { transform: translate(-30px, 70px) scale(0.95); }
+  60% { transform: translate(60px, 30px) scale(1.12); }
+  80% { transform: translate(-50px, -20px) scale(1.02); }
+}
+
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-90px, 60px) scale(1.1); }
+  50% { transform: translate(40px, -80px) scale(0.92); }
+  75% { transform: translate(70px, 20px) scale(1.06); }
+}
+
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30% { transform: translate(60px, -90px) scale(1.05); }
+  50% { transform: translate(-70px, -40px) scale(1.15); }
+  70% { transform: translate(30px, 60px) scale(0.9); }
+}
+
+@keyframes blob-drift-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(-40px, -60px) scale(1.1); }
+  45% { transform: translate(80px, 40px) scale(0.93); }
+  65% { transform: translate(-60px, 70px) scale(1.08); }
+  85% { transform: translate(50px, -30px) scale(0.97); }
+}
+
+@keyframes blob-drift-5 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  35% { transform: translate(70px, 50px) scale(1.12); }
+  55% { transform: translate(-80px, -60px) scale(0.88); }
+  75% { transform: translate(40px, -80px) scale(1.05); }
+}
+
+.blob-drift-1 { animation: blob-drift-1 22s ease-in-out infinite; }
+.blob-drift-2 { animation: blob-drift-2 25s ease-in-out infinite; }
+.blob-drift-3 { animation: blob-drift-3 19s ease-in-out infinite; }
+.blob-drift-4 { animation: blob-drift-4 23s ease-in-out infinite; }
+.blob-drift-5 { animation: blob-drift-5 20s ease-in-out infinite; }
+
+/* ==================== GLASSMORPHISM ==================== */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-hover {
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.glass-hover:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* ==================== GRADIENT TEXT ==================== */
+
+.gradient-text {
+  background: linear-gradient(135deg, #BD8D8B, #E4C5C3, #806169);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-animated {
+  background: linear-gradient(135deg, #BD8D8B, #E4C5C3, #806169, #BD8D8B);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==================== GRADIENT BORDER ==================== */
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(189,141,139,0.4), rgba(228,197,195,0.3), rgba(128,97,105,0.25));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+  transition: background 0.35s ease;
+}
+
+.gradient-border:hover::before {
+  background: linear-gradient(135deg, rgba(189,141,139,0.7), rgba(228,197,195,0.5), rgba(128,97,105,0.5));
+}
+
+/* ==================== GLOW BUTTON ==================== */
+
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #BD8D8B, #806169);
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(135deg, #BD8D8B, #806169);
+  filter: blur(20px);
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.btn-glow:hover::before { opacity: 1; }
+.btn-glow:hover::after { opacity: 0.7; }
+
+/* ==================== SECTION DIVIDER ==================== */
+
+.mesh-divider {
+  position: relative;
+  height: 120px;
+  overflow: hidden;
+}
+
+.mesh-divider::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, var(--blob-1) 0%, transparent 60%);
+  opacity: 0.5;
+}
+
+.mesh-divider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, var(--blob-2) 0%, transparent 60%);
+  opacity: 0.4;
+}
+
+.mesh-divider-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--divider-line));
+}
+
+/* ==================== FLOATING SHAPES ==================== */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(2deg); }
+  66% { transform: translateY(6px) rotate(-1deg); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delay { animation: float 8s ease-in-out 1s infinite; }
+.animate-float-delay-2 { animation: float 7s ease-in-out 2s infinite; }
+
+/* ==================== LAYOUT ==================== */
+
+.section-padding {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
